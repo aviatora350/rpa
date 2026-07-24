@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Fleet | Royal Portuguese Airlines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root { 
+      --primary-green: #0B5D32; 
+      --deep-green: #053B1F; 
+      --accent-red: #C8102E; 
+      --gold: #D4AF37; 
+      --bg-dark: #0A120D; 
+      --text-light: #F4F6F5; 
+      --text-muted: #A3B8AD; 
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; }
+    
+    header { background: rgba(5, 59, 31, 0.95); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 1000; }
+    .nav-container { max-width: 1300px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-badge { width: 48px; height: 48px; background: radial-gradient(circle, var(--accent-red) 40%, var(--primary-green) 100%); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .logo-text-rp { font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.3rem; color: var(--gold); }
+    .brand-title { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; color: #FFFFFF; text-transform: uppercase; }
+    
+    .nav-links { display: flex; gap: 1rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text-light); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 1rem; }
+    .btn-book-now { background: linear-gradient(135deg, var(--gold) 0%, #B89028 100%) !important; color: var(--bg-dark) !important; font-weight: 700 !important; border-radius: 6px; }
+
+    main { max-width: 1200px; margin: 3rem auto; padding: 0 1.5rem; }
+    .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
+    
+    .fleet-card { background: rgba(11, 93, 50, 0.25); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 12px; overflow: hidden; transition: transform 0.3s, border-color 0.3s; }
+    .fleet-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .card-header { background: var(--deep-green); padding: 1.2rem; border-bottom: 1px solid rgba(212, 175, 55, 0.3); }
+    .plane-name { font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--gold); }
+    .card-body { padding: 1.5rem; }
+    
+    .tag { display: inline-block; background: rgba(212, 175, 55, 0.15); border: 1px solid var(--gold); color: var(--text-light); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 4px; margin: 0.2rem; font-weight: 600; }
+    .tag-premium { background: rgba(200, 16, 46, 0.25); border-color: var(--accent-red); }
+
+    footer { background: var(--deep-green); border-top: 1px solid rgba(212, 175, 55, 0.3); padding: 2rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 4rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="logo-badge"><span class="logo-text-rp">RP</span></div>
+        <span class="brand-title">Royal Portuguese</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="book.html" class="btn-book-now">Book Now</a></li>
+        <li><a href="fleet.html" style="color:var(--gold);">Fleet</a></li>
+        <li><a href="routes.html">Routes</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <h1 style="font-family:'Cinzel', serif; text-align:center; color:#FFF; font-size:2.5rem; margin-bottom:2.5rem;">Our Modern <span style="color:var(--gold);">Global Fleet</span></h1>
+
+    <div class="fleet-grid">
+      <!-- Airbus A380 -->
+      <div class="fleet-card">
+        <div class="card-header"><div class="plane-name">Airbus A380-800</div></div>
+        <div class="card-body">
+          <p style="color:var(--text-muted); margin-bottom:1rem;">Our flagship double-decker superjumbo operating exclusive ultra-high-density intercontinental routes.</p>
+          <div>
+            <span class="tag tag-premium">Royal VIP Suites</span>
+            <span class="tag">Royal Business</span>
+            <span class="tag tag-premium">Premium Economy</span>
+            <span class="tag">Economy Class</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boeing 777-300ER -->
+      <div class="fleet-card">
+        <div class="card-header"><div class="plane-name">Boeing 777-300ER</div></div>
+        <div class="card-body">
+          <p style="color:var(--text-muted); margin-bottom:1rem;">Long-range widebody equipped with private enclosed suites and luxury amenities.</p>
+          <div>
+            <span class="tag tag-premium">Royal Suites</span>
+            <span class="tag">Royal Business</span>
+            <span class="tag tag-premium">Premium Economy</span>
+            <span class="tag">Economy Class</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Airbus A350-900 -->
+      <div class="fleet-card">
+        <div class="card-header"><div class="plane-name">Airbus A350-900</div></div>
+        <div class="card-body">
+          <p style="color:var(--text-muted); margin-bottom:1rem;">Next-generation ultra-quiet long-haul aircraft with state-of-the-art cabin air filtering.</p>
+          <div>
+            <span class="tag tag-premium">Royal First</span>
+            <span class="tag">Royal Business</span>
+            <span class="tag tag-premium">Premium Economy</span>
+            <span class="tag">Economy Class</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boeing 787-9 Dreamliner -->
+      <div class="fleet-card">
+        <div class="card-header"><div class="plane-name">Boeing 787-9 Dreamliner</div></div>
+        <div class="card-body">
+          <p style="color:var(--text-muted); margin-bottom:1rem;">Ultra-efficient widebody jet serving key transatlantic and Asian hub connections.</p>
+          <div>
+            <span class="tag tag-premium">Royal First</span>
+            <span class="tag">Royal Business</span>
+            <span class="tag tag-premium">Premium Economy</span>
+            <span class="tag">Economy Class</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Airbus A320-200 -->
+      <div class="fleet-card">
+        <div class="card-header"><div class="plane-name">Airbus A320-200</div></div>
+        <div class="card-body">
+          <p style="color:var(--text-muted); margin-bottom:1rem;">Short-haul workhorse connecting European regional destinations efficiently.</p>
+          <div>
+            <span class="tag">Royal Business</span>
+            <span class="tag">Economy Class</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boeing 737-800 -->
+      <div class="fleet-card">
+        <div class="card-header"><div class="plane-name">Boeing 737-800</div></div>
+        <div class="card-body">
+          <p style="color:var(--text-muted); margin-bottom:1rem;">Feeder airliner serving high-frequency domestic and short regional corridors.</p>
+          <div>
+            <span class="tag">Royal Business</span>
+            <span class="tag">Economy Class</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Royal Portuguese Airlines. All rights reserved. | GeoFS Virtual Airline</p>
+  </footer>
+</body>
+</html>

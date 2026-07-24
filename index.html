@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Portuguese Airlines | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-green: #0B5D32;
+      --deep-green: #053B1F;
+      --accent-red: #C8102E;
+      --gold: #D4AF37;
+      --gold-hover: #F3C649;
+      --bg-dark: #0A120D;
+      --text-light: #F4F6F5;
+      --text-muted: #A3B8AD;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; display: flex; flex-direction: column; scroll-behavior: smooth; }
+
+    /* Header & Navigation */
+    header { background: rgba(5, 59, 31, 0.95); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+    .nav-container { max-width: 1300px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-badge { width: 48px; height: 48px; background: radial-gradient(circle, var(--accent-red) 40%, var(--primary-green) 100%); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
+    .logo-text-rp { font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.3rem; color: var(--gold); }
+    .brand-title { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 2px; color: var(--white); text-transform: uppercase; }
+    .brand-tagline { font-size: 0.72rem; color: var(--gold); letter-spacing: 1.5px; font-style: italic; }
+
+    .nav-links { display: flex; gap: 1rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text-light); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 1rem; border-radius: 6px; transition: all 0.3s; }
+    .nav-links a:hover { color: var(--gold); background: rgba(212, 175, 55, 0.1); }
+    
+    /* CTA Book Now Button */
+    .btn-book-now { background: linear-gradient(135deg, var(--gold) 0%, #B89028 100%) !important; color: var(--bg-dark) !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.5px; }
+    .btn-book-now:hover { background: var(--gold-hover) !important; transform: translateY(-2px); }
+
+    main { max-width: 1300px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
+    
+    .est-badge { display: inline-block; background: var(--accent-red); color: var(--white); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 10px; }
+    
+    /* Hero Section */
+    .hero-section { text-align: center; padding: 4rem 1rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+    .hero-section h1 { font-family: 'Cinzel', serif; font-size: 3.2rem; color: var(--white); margin-bottom: 1rem; }
+    .hero-section h1 span { color: var(--gold); }
+    .hero-section p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 2rem; }
+
+    /* Section Headings */
+    .section-title { text-align: center; margin: 4rem 0 2rem; }
+    .section-title h2 { font-family: 'Cinzel', serif; font-size: 2.4rem; color: var(--gold); }
+    .section-title p { color: var(--text-muted); }
+
+    /* Cards & Content Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .card { background: rgba(5, 59, 31, 0.4); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 12px; padding: 2rem; transition: transform 0.3s; }
+    .card:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .card h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.4rem; margin-bottom: 1rem; }
+
+    /* Founder Profile */
+    .founder-box { display: grid; grid-template-columns: 1fr 2fr; gap: 2.5rem; align-items: center; background: rgba(5, 59, 31, 0.4); border: 1px solid var(--gold); padding: 2.5rem; border-radius: 16px; margin-top: 1rem; }
+    .avatar { height: 260px; background: linear-gradient(135deg, var(--deep-green), var(--accent-red)); border: 2px solid var(--gold); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Cinzel', serif; color: var(--gold); text-align: center; }
+    .avatar-title { font-size: 1.1rem; color: var(--white); margin-top: 10px; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 1px; }
+
+    footer { background: var(--deep-green); border-top: 1px solid rgba(212, 175, 55, 0.3); padding: 2rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 4rem; }
+
+    @media(max-width: 768px) { .founder-box { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="logo-badge"><span class="logo-text-rp">RP</span></div>
+        <div style="display:flex; flex-direction:column;">
+          <span class="brand-title">Royal Portuguese</span>
+          <span class="brand-tagline">Serving the World</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="book.html" class="btn-book-now">Book Now</a></li>
+        <li><a href="fleet.html">Fleet</a></li>
+        <li><a href="routes.html">Routes</a></li>
+        <li><a href="royal-club.html">Royal Club</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HOME HERO -->
+    <section class="hero-section">
+      <span class="est-badge">EST. 2026</span>
+      <h1>Welcome to <span>Royal Portuguese</span></h1>
+      <p>Bridging continents from Lisbon across the Earth with royal luxury and modern virtual aviation excellence.</p>
+      <a href="book.html" style="text-decoration:none;">
+        <span class="btn-book-now" style="padding: 0.9rem 2rem; border-radius: 8px; font-weight:700; display:inline-block;">Find Flights</span>
+      </a>
+    </section>
+
+    <!-- SECTION 2: ABOUT US -->
+    <section id="about">
+      <div class="section-title">
+        <h2>About the Airline</h2>
+        <p>A heritage built on Portuguese maritime exploration and world-class luxury.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Royal Legacy</h3>
+          <p>Founded in 2026, Royal Portuguese Airlines brings back the golden era of global voyage, establishing seamless connectivity from Lisbon Humberto Delgado Airport (LIS) to key international destinations.</p>
+        </div>
+        <div class="card">
+          <h3>The Livery Design</h3>
+          <p>Adorned in deep forest green, crimson red, and brilliant gold accents, our signature fleet features the historic armillary sphere emblem on every tailfin.</p>
+        </div>
+        <div class="card">
+          <h3>Serving The World</h3>
+          <p>From fine Portuguese gastronomy onboard to state-of-the-art quiet cabin architecture, we deliver royalty-class hospitality across all virtual skies.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FOUNDER SECTION -->
+    <section id="founder">
+      <div class="section-title">
+        <h2>Leadership & Founder</h2>
+        <p>The vision behind Royal Portuguese Airlines.</p>
+      </div>
+
+      <div class="founder-box">
+        <div class="avatar">
+          <div style="font-size: 3.5rem; font-weight: 800;">RP</div>
+          <div class="avatar-title">Rudra Parikh</div>
+        </div>
+        <div>
+          <h3 style="font-family: 'Cinzel', serif; color: var(--gold); font-size: 2rem; margin-bottom: 0.2rem;">Rudra Parikh</h3>
+          <p style="color: var(--accent-red); font-weight: 700; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Founder & CEO | GeoFS Virtual Airline</p>
+          
+          <blockquote style="border-left: 3px solid var(--gold); padding-left: 1rem; margin-bottom: 1.2rem; font-style: italic; color: var(--text-light); line-height: 1.6;">
+            "Royal Portuguese Airlines was built on a bold dream: to connect the globe under the banner of royal Portuguese hospitality. By merging heritage design with modern technology, we offer travelers an unmatched experience in the skies."
+          </blockquote>
+
+          <p style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+            Established as a premiere <strong>GeoFS Virtual Airline</strong>, Royal Portuguese Airlines was created with the grand vision of evolving into one of the largest and most respected virtual aviation networks in the simulation community. Headquartered at Lisbon (LIS), the carrier bridges realistic flight ops with passion, professionalism, and elegance.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Royal Portuguese Airlines. All rights reserved. | Serving the World</p>
+  </footer>
+
+</body>
+</html>

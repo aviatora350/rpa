@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmation | Royal Portuguese Airlines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root { 
+      --primary-green: #0B5D32; 
+      --deep-green: #053B1F; 
+      --accent-red: #C8102E; 
+      --gold: #D4AF37; 
+      --bg-dark: #0A120D; 
+      --text-light: #F4F6F5; 
+      --text-muted: #A3B8AD; 
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; display: flex; flex-direction: column; }
+    
+    header { background: rgba(5, 59, 31, 0.95); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 1000; }
+    .nav-container { max-width: 1300px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-badge { width: 44px; height: 44px; background: radial-gradient(circle, var(--accent-red) 40%, var(--primary-green) 100%); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .logo-text-rp { font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.2rem; color: var(--gold); }
+    .brand-title { font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700; color: #FFF; text-transform: uppercase; }
+
+    main { max-width: 850px; margin: 3rem auto; padding: 1.5rem; flex: 1; width: 100%; text-align: center; }
+
+    .pass-card {
+      background: var(--deep-green);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      position: relative;
+    }
+
+    .status-badge {
+      background: var(--primary-green);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .pass-header h1 { font-family: 'Cinzel', serif; color: #FFF; font-size: 2rem; margin-bottom: 0.5rem; }
+    .pnr-code { color: var(--gold); font-weight: bold; font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 2rem; }
+
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      text-align: left;
+      border-top: 1px dashed rgba(212, 175, 55, 0.4);
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.4);
+      padding: 1.5rem 0;
+      margin-bottom: 2rem;
+    }
+
+    .info-group label { display: block; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem; }
+    .info-group span { font-size: 1rem; font-weight: 700; color: #FFF; }
+
+    .actions-bar { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+    
+    .btn-action {
+      padding: 0.9rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-print { background: linear-gradient(135deg, var(--gold) 0%, #B89028 100%); color: var(--bg-dark); border: none; }
+    .btn-home { background: transparent; color: var(--text-light); border: 2px solid var(--gold); }
+    
+    .btn-action:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    @media print {
+      header, footer, .actions-bar { display: none !important; }
+      body { background: #FFF !important; color: #000 !important; }
+      .pass-card { border: 2px solid #000 !important; background: #FFF !important; color: #000 !important; box-shadow: none !important; }
+      .info-group span { color: #000 !important; }
+      .status-badge { background: #EEE !important; color: #000 !important; border-color: #000 !important; }
+    }
+
+    footer { background: var(--deep-green); border-top: 1px solid rgba(212, 175, 55, 0.3); padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="logo-badge"><span class="logo-text-rp">RP</span></div>
+        <span class="brand-title">Royal Portuguese Airlines</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="pass-card">
+      <div class="status-badge">✓ Booking Confirmed</div>
+      <div class="pass-header">
+        <h1>Official Boarding Pass</h1>
+        <div class="pnr-code" id="pnr-display">PNR: RP-8X92B</div>
+      </div>
+
+      <div class="pass-grid">
+        <div class="info-group">
+          <label>Route</label>
+          <span id="route-val">Madrid ➔ Lisbon</span>
+        </div>
+        <div class="info-group">
+          <label>Aircraft</label>
+          <span id="aircraft-val">Boeing 787-9 Dreamliner</span>
+        </div>
+        <div class="info-group">
+          <label>Cabin Class</label>
+          <span id="class-val">Economy</span>
+        </div>
+        <div class="info-group">
+          <label>Passengers</label>
+          <span id="passengers-val">1</span>
+        </div>
+        <div class="info-group">
+          <label>Selected Seat(s)</label>
+          <span id="seats-val" style="color:var(--gold);">18A</span>
+        </div>
+        <div class="info-group">
+          <label>Departure Schedule (UTC)</label>
+          <span id="time-val">10:30 UTC ➔ 13:45 UTC</span>
+        </div>
+        <div class="info-group">
+          <label>Baggage Allowance</label>
+          <span id="baggage-val" style="color:var(--gold);">1x 23kg Checked + 1x 8kg Cabin</span>
+        </div>
+        <div class="info-group">
+          <label>Flight Status</label>
+          <span style="color:#4CAF50;">Confirmed / On Time</span>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn-action btn-print" onclick="window.print()">🖨 Print Booking</button>
+        <a href="index.html" class="btn-action btn-home">🏠 Back to Home Page</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Royal Portuguese Airlines. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const origin = urlParams.get('origin') || "Madrid (MAD)";
+    const destination = urlParams.get('destination') || "Lisbon (LIS)";
+    const passengers = urlParams.get('passengers') || "1";
+    const bookedClass = urlParams.get('class') || "Economy";
+    const seats = urlParams.get('seats') || "18A";
+    const aircraft = urlParams.get('aircraft') || "Boeing 787-9 Dreamliner";
+
+    document.getElementById('route-val').innerText = `${origin.split('(')[0]} ➔ ${destination.split('(')[0]}`;
+    document.getElementById('passengers-val').innerText = passengers;
+    document.getElementById('class-val').innerText = bookedClass;
+    document.getElementById('seats-val').innerText = seats;
+    document.getElementById('aircraft-val').innerText = aircraft;
+
+    // Class-based Baggage Allowance Rules
+    let baggageText = "1x 23kg Checked + 1x 8kg Cabin";
+    const normalizedClass = bookedClass.toLowerCase();
+
+    if (normalizedClass.includes("first")) {
+      baggageText = "3x 32kg Checked + 2x 10kg Cabin";
+    } else if (normalizedClass.includes("business")) {
+      baggageText = "2x 32kg Checked + 2x 10kg Cabin";
+    } else if (normalizedClass.includes("premium")) {
+      baggageText = "2x 23kg Checked + 1x 10kg Cabin";
+    } else {
+      baggageText = "1x 23kg Checked + 1x 8kg Cabin";
+    }
+    document.getElementById('baggage-val').innerText = baggageText;
+
+    // Generated UTC Schedule
+    document.getElementById('time-val').innerText = "08:15 UTC ➔ 11:45 UTC";
+
+    // Random Booking Reference (PNR)
+    const pnr = "RP-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+    document.getElementById('pnr-display').innerText = `Booking Reference (PNR): ${pnr}`;
+  </script>
+</body>
+</html>

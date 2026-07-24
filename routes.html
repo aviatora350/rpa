@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Route Map | Royal Portuguese Airlines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet 2D Map CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    :root { 
+      --primary-green: #0B5D32; 
+      --deep-green: #053B1F; 
+      --accent-red: #C8102E; 
+      --gold: #D4AF37; 
+      --bg-dark: #0A120D; 
+      --text-light: #F4F6F5; 
+      --text-muted: #A3B8AD; 
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; display: flex; flex-direction: column; }
+    
+    header { background: rgba(5, 59, 31, 0.95); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 1000; }
+    .nav-container { max-width: 1300px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-badge { width: 44px; height: 44px; background: radial-gradient(circle, var(--accent-red) 40%, var(--primary-green) 100%); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .logo-text-rp { font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.2rem; color: var(--gold); }
+    .brand-title { font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700; color: #FFF; text-transform: uppercase; }
+
+    main { max-width: 1300px; margin: 2rem auto; padding: 1rem; flex: 1; width: 100%; text-align: center; }
+    
+    .map-card {
+      position: relative;
+      width: 100%;
+      height: 650px;
+      background: #081C12;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+
+    #map { width: 100%; height: 100%; background: #081C12; }
+
+    /* Custom Map Popup Styling */
+    .leaflet-popup-content-wrapper {
+      background: var(--deep-green) !important;
+      border: 2px solid var(--gold) !important;
+      color: #FFF !important;
+      border-radius: 8px !important;
+      padding: 0.5rem !important;
+      text-align: center;
+    }
+    .leaflet-popup-tip { background: var(--gold) !important; }
+
+    .pop-title { font-family: 'Cinzel', serif; color: #FFF; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .pop-code { font-size: 0.75rem; color: var(--gold); margin-bottom: 0.6rem; }
+    .btn-pop-fly {
+      background: linear-gradient(135deg, var(--gold) 0%, #B89028 100%);
+      color: var(--bg-dark);
+      font-weight: 800;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+
+    footer { background: var(--deep-green); border-top: 1px solid rgba(212, 175, 55, 0.3); padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="logo-badge"><span class="logo-text-rp">RP</span></div>
+        <span class="brand-title">Royal Portuguese Airlines</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <h1 style="font-family:'Cinzel', serif; color:#FFF; font-size:2.2rem; margin-bottom:0.3rem;">Global <span style="color:var(--gold);">Network Map</span></h1>
+    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">Click any airport node to book your flight instantly.</p>
+
+    <div class="map-card">
+      <div id="map"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Royal Portuguese Airlines. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const map = L.map('map', {
+      center: [20.0, 20.0],
+      zoom: 2.5,
+      minZoom: 2,
+      maxZoom: 6,
+      zoomControl: true
+    });
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(map);
+
+    const airports = [
+      // Primary Hubs
+      { code: 'LIS', name: 'Lisbon Humberto Delgado (LIS)', lat: 38.7742, lon: -9.1342, isHub: true },
+      { code: 'BOM', name: 'Mumbai Chhatrapati Shivaji (BOM)', lat: 19.0896, lon: 72.8656, isHub: true },
+
+      // Portugal & Atlantic Islands
+      { code: 'OPO', name: 'Porto Airport (OPO)', lat: 41.2481, lon: -8.6814 },
+      { code: 'FAO', name: 'Faro Airport (FAO)', lat: 37.0176, lon: -7.9697 },
+      { code: 'FNC', name: 'Madeira Funchal (FNC)', lat: 32.6926, lon: -16.7745 },
+      { code: 'PDL', name: 'Ponta Delgada Azores (PDL)', lat: 37.7412, lon: -25.6979 },
+
+      // Europe
+      { code: 'MAD', name: 'Madrid Barajas (MAD)', lat: 40.4839, lon: -3.5680 },
+      { code: 'BCN', name: 'Barcelona El Prat (BCN)', lat: 41.2974, lon: 2.0785 },
+      { code: 'LHR', name: 'London Heathrow (LHR)', lat: 51.4700, lon: -0.4543 },
+      { code: 'CDG', name: 'Paris Charles de Gaulle (CDG)', lat: 48.8566, lon: 2.3522 },
+      { code: 'FRA', name: 'Frankfurt Airport (FRA)', lat: 50.0379, lon: 8.5622 },
+      { code: 'MUC', name: 'Munich Airport (MUC)', lat: 48.3537, lon: 11.7861 },
+      { code: 'AMS', name: 'Amsterdam Schiphol (AMS)', lat: 52.3105, lon: 4.7683 },
+      { code: 'BRU', name: 'Brussels Airport (BRU)', lat: 50.9010, lon: 4.4856 },
+      { code: 'ZRH', name: 'Zurich Airport (ZRH)', lat: 47.4581, lon: 8.5554 },
+      { code: 'GVA', name: 'Geneva Airport (GVA)', lat: 46.2370, lon: 6.1092 },
+      { code: 'FCO', name: 'Rome Fiumicino (FCO)', lat: 41.8003, lon: 12.2389 },
+      { code: 'VIE', name: 'Vienna International (VIE)', lat: 48.1103, lon: 16.5697 },
+      { code: 'DUB', name: 'Dublin Airport (DUB)', lat: 53.4264, lon: -6.2499 },
+
+      // North America
+      { code: 'JFK', name: 'New York JFK (JFK)', lat: 40.6413, lon: -73.7781 },
+      { code: 'BOS', name: 'Boston Logan (BOS)', lat: 42.3656, lon: -71.0096 },
+      { code: 'ORD', name: 'Chicago O\'Hare (ORD)', lat: 41.9742, lon: -87.9073 },
+      { code: 'LAX', name: 'Los Angeles (LAX)', lat: 33.9416, lon: -118.4085 },
+      { code: 'SFO', name: 'San Francisco (SFO)', lat: 37.6213, lon: -122.3790 },
+      { code: 'MIA', name: 'Miami International (MIA)', lat: 25.7959, lon: -80.2870 },
+      { code: 'YYZ', name: 'Toronto Pearson (YYZ)', lat: 43.6777, lon: -79.6248 },
+
+      // South America & Africa
+      { code: 'GRU', name: 'São Paulo Guarulhos (GRU)', lat: -23.4356, lon: -46.4731 },
+      { code: 'GIG', name: 'Rio de Janeiro (GIG)', lat: -22.8089, lon: -43.2436 },
+      { code: 'LAD', name: 'Luanda Quatro de Fevereiro (LAD)', lat: -8.8583, lon: 13.2312 },
+      { code: 'MPM', name: 'Maputo International (MPM)', lat: -25.9208, lon: 32.5726 },
+      { code: 'RAI', name: 'Praia Cape Verde (RAI)', lat: 14.9453, lon: -23.4861 },
+      { code: 'CPT', name: 'Cape Town (CPT)', lat: -33.9715, lon: 18.6021 },
+      { code: 'ADD', name: 'Addis Ababa Bole (ADD)', lat: 8.9779, lon: 38.7993 },
+      { code: 'NBO', name: 'Nairobi Jomo Kenyatta (NBO)', lat: -1.3192, lon: 36.9275 },
+      { code: 'FIH', name: 'Kinshasa N\'djili (FIH)', lat: -4.3858, lon: 15.4446 },
+
+      // Middle East & India
+      { code: 'DXB', name: 'Dubai International (DXB)', lat: 25.2532, lon: 55.3657 },
+      { code: 'DOH', name: 'Doha Hamad (DOH)', lat: 25.2731, lon: 51.6080 },
+      { code: 'CAI', name: 'Cairo International (CAI)', lat: 30.1219, lon: 31.4056 },
+      { code: 'DEL', name: 'New Delhi Indira Gandhi (DEL)', lat: 28.5562, lon: 77.1000 },
+      { code: 'BLR', name: 'Bengaluru Kempegowda (BLR)', lat: 13.1986, lon: 77.7066 },
+      { code: 'MAA', name: 'Chennai International (MAA)', lat: 12.9941, lon: 80.1709 },
+      { code: 'CCU', name: 'Kolkata Netaji Subhash (CCU)', lat: 22.6547, lon: 88.4467 },
+      { code: 'GOI', name: 'Goa Dabolim/Mopa (GOI)', lat: 15.3808, lon: 73.8314 },
+
+      // East & South East Asia, Australia
+      { code: 'SIN', name: 'Singapore Changi (SIN)', lat: 1.3644, lon: 103.9915 },
+      { code: 'BKK', name: 'Bangkok Suvarnabhumi (BKK)', lat: 13.6900, lon: 100.7501 },
+      { code: 'HND', name: 'Tokyo Haneda (HND)', lat: 35.5494, lon: 139.7798 },
+      { code: 'HKG', name: 'Hong Kong International (HKG)', lat: 22.3080, lon: 113.9185 },
+      { code: 'SYD', name: 'Sydney Kingsford Smith (SYD)', lat: -33.9399, lon: 151.1753 },
+      { code: 'MEL', name: 'Melbourne Airport (MEL)', lat: -37.6690, lon: 144.8410 }
+    ];
+
+    const lisHub = [38.7742, -9.1342];
+    const bomHub = [19.0896, 72.8656];
+
+    airports.forEach(ap => {
+      const color = ap.isHub ? '#C8102E' : '#D4AF37';
+      const radius = ap.isHub ? 9 : 5;
+
+      const marker = L.circleMarker([ap.lat, ap.lon], {
+        color: '#D4AF37',
+        fillColor: color,
+        fillOpacity: 0.9,
+        radius: radius,
+        weight: ap.isHub ? 2.5 : 1.5
+      }).addTo(map);
+
+      // Determine departure hub based on closest distance
+      let originCode = 'LIS';
+      if (ap.code === 'LIS') {
+        originCode = 'BOM';
+      } else if (!ap.isHub) {
+        const distLIS = Math.hypot(ap.lat - lisHub[0], ap.lon - lisHub[1]);
+        const distBOM = Math.hypot(ap.lat - bomHub[0], ap.lon - bomHub[1]);
+        originCode = distLIS < distBOM ? 'LIS' : 'BOM';
+      }
+
+      const popupContent = `
+        <div class="pop-title">${ap.name.split('(')[0]}</div>
+        <div class="pop-code">Code: ${ap.code}</div>
+        <a href="book.html?origin=${originCode}&destination=${ap.code}" class="btn-pop-fly">Fly There ➔</a>
+      `;
+
+      marker.bindPopup(popupContent);
+
+      if (!ap.isHub) {
+        const distLIS = Math.hypot(ap.lat - lisHub[0], ap.lon - lisHub[1]);
+        const distBOM = Math.hypot(ap.lat - bomHub[0], ap.lon - bomHub[1]);
+        const targetHub = distLIS < distBOM ? lisHub : bomHub;
+
+        L.polyline([[ap.lat, ap.lon], targetHub], {
+          color: '#D4AF37',
+          weight: 1,
+          opacity: 0.45,
+          dashArray: '3, 5'
+        }).addTo(map);
+      }
+    });
+
+    // Main Trunk Route connecting LIS and BOM Hubs
+    L.polyline([lisHub, bomHub], {
+      color: '#C8102E',
+      weight: 2.5,
+      opacity: 0.9
+    }).addTo(map);
+  </script>
+</body>
+</html>

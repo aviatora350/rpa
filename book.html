@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Flight | Royal Portuguese Airlines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root { 
+      --primary-green: #0B5D32; 
+      --deep-green: #053B1F; 
+      --accent-red: #C8102E; 
+      --gold: #D4AF37; 
+      --bg-dark: #0A120D; 
+      --text-light: #F4F6F5; 
+      --text-muted: #A3B8AD; 
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; display: flex; flex-direction: column; }
+    
+    header { background: rgba(5, 59, 31, 0.95); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 1000; }
+    .nav-container { max-width: 1300px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-badge { width: 44px; height: 44px; background: radial-gradient(circle, var(--accent-red) 40%, var(--primary-green) 100%); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .logo-text-rp { font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.2rem; color: var(--gold); }
+    .brand-title { font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700; color: #FFF; text-transform: uppercase; }
+
+    main { max-width: 850px; margin: 3rem auto; padding: 1.5rem; flex: 1; width: 100%; }
+
+    .booking-card {
+      background: var(--deep-green);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.8);
+    }
+
+    .booking-card h1 { font-family: 'Cinzel', serif; color: #FFF; font-size: 2rem; text-align: center; margin-bottom: 0.5rem; }
+    .booking-card p { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .input-group label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; }
+
+    select, input {
+      background: #081C12;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #FFF;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    select:focus, input:focus { border-color: var(--gold); box-shadow: 0 0 8px rgba(212, 175, 55, 0.4); }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin: 2rem 0 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding-bottom: 0.5rem;
+    }
+
+    .passenger-block {
+      background: rgba(8, 28, 18, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .passenger-block h4 { color: #FFF; font-size: 0.9rem; margin-bottom: 0.8rem; text-transform: uppercase; }
+
+    .aircraft-info-box {
+      background: rgba(11, 93, 50, 0.4);
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .aircraft-info-box .title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+    .aircraft-info-box .value { font-size: 1.1rem; color: var(--gold); font-weight: 700; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1.1rem;
+      background: linear-gradient(135deg, var(--gold) 0%, #B89028 100%);
+      color: var(--bg-dark);
+      border: none;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .btn-submit:hover { opacity: 0.95; transform: translateY(-2px); }
+
+    footer { background: var(--deep-green); border-top: 1px solid rgba(212, 175, 55, 0.3); padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="logo-badge"><span class="logo-text-rp">RP</span></div>
+        <span class="brand-title">Royal Portuguese Airlines</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="booking-card">
+      <h1>Reserve Your Flight</h1>
+      <p>Select your itinerary and enter passenger details.</p>
+
+      <form id="flight-form" action="seatselection.html" method="GET">
+        <div class="form-grid">
+          
+          <div class="input-group">
+            <label for="origin">Departure Airport</label>
+            <select id="origin" name="origin" required onchange="handleOriginChange()"></select>
+          </div>
+
+          <div class="input-group">
+            <label for="destination">Arrival Airport</label>
+            <select id="destination" name="destination" required onchange="handleDestinationChange()"></select>
+          </div>
+
+          <div class="input-group">
+            <label for="date">Travel Date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+
+          <div class="input-group">
+            <label for="passengers">Passengers</label>
+            <select id="passengers" name="passengers" onchange="generatePassengerFields()">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+              <option value="5">5 Passengers</option>
+            </select>
+          </div>
+
+          <div class="input-group" style="grid-column: 1 / -1;">
+            <label for="class">Cabin Class</label>
+            <select id="class" name="class" required></select>
+          </div>
+
+        </div>
+
+        <div class="aircraft-info-box">
+          <div>
+            <div class="title">Assigned Aircraft</div>
+            <div class="value" id="aircraft-display">Airbus A380-800</div>
+          </div>
+          <div style="font-size: 1.8rem;">✈️</div>
+        </div>
+
+        <input type="hidden" id="aircraft-input" name="aircraft" value="Airbus A380-800">
+
+        <div class="section-title">Passenger Information</div>
+        <div id="passenger-fields-container"></div>
+
+        <button type="submit" class="btn-submit">Proceed to Seat Selection ➔</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Royal Portuguese Airlines. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const HUBS = ['LIS', 'BOM'];
+
+    const ALL_AIRPORTS = [
+      { code: 'LIS', name: 'Lisbon Humberto Delgado (LIS)', region: 'hub' },
+      { code: 'BOM', name: 'Mumbai Chhatrapati Shivaji (BOM)', region: 'hub' },
+      { code: 'OPO', name: 'Porto Airport (OPO)', region: 'europe' },
+      { code: 'FAO', name: 'Faro Airport (FAO)', region: 'europe' },
+      { code: 'FNC', name: 'Madeira Funchal (FNC)', region: 'europe' },
+      { code: 'PDL', name: 'Ponta Delgada Azores (PDL)', region: 'europe' },
+      { code: 'MAD', name: 'Madrid Barajas (MAD)', region: 'europe' },
+      { code: 'BCN', name: 'Barcelona El Prat (BCN)', region: 'europe' },
+      { code: 'LHR', name: 'London Heathrow (LHR)', region: 'europe' },
+      { code: 'CDG', name: 'Paris Charles de Gaulle (CDG)', region: 'europe' },
+      { code: 'FRA', name: 'Frankfurt Airport (FRA)', region: 'europe' },
+      { code: 'MUC', name: 'Munich Airport (MUC)', region: 'europe' },
+      { code: 'AMS', name: 'Amsterdam Schiphol (AMS)', region: 'europe' },
+      { code: 'BRU', name: 'Brussels Airport (BRU)', region: 'europe' },
+      { code: 'ZRH', name: 'Zurich Airport (ZRH)', region: 'europe' },
+      { code: 'GVA', name: 'Geneva Airport (GVA)', region: 'europe' },
+      { code: 'FCO', name: 'Rome Fiumicino (FCO)', region: 'europe' },
+      { code: 'VIE', name: 'Vienna International (VIE)', region: 'europe' },
+      { code: 'DUB', name: 'Dublin Airport (DUB)', region: 'europe' },
+      { code: 'JFK', name: 'New York JFK (JFK)', region: 'longhaul' },
+      { code: 'BOS', name: 'Boston Logan (BOS)', region: 'longhaul' },
+      { code: 'ORD', name: 'Chicago O\'Hare (ORD)', region: 'longhaul' },
+      { code: 'LAX', name: 'Los Angeles (LAX)', region: 'longhaul' },
+      { code: 'SFO', name: 'San Francisco (SFO)', region: 'longhaul' },
+      { code: 'MIA', name: 'Miami International (MIA)', region: 'longhaul' },
+      { code: 'YYZ', name: 'Toronto Pearson (YYZ)', region: 'longhaul' },
+      { code: 'GRU', name: 'São Paulo Guarulhos (GRU)', region: 'longhaul' },
+      { code: 'GIG', name: 'Rio de Janeiro (GIG)', region: 'longhaul' },
+      { code: 'LAD', name: 'Luanda Quatro de Fevereiro (LAD)', region: 'longhaul' },
+      { code: 'MPM', name: 'Maputo International (MPM)', region: 'longhaul' },
+      { code: 'RAI', name: 'Praia Cape Verde (RAI)', region: 'longhaul' },
+      { code: 'CPT', name: 'Cape Town (CPT)', region: 'longhaul' },
+      { code: 'ADD', name: 'Addis Ababa Bole (ADD)', region: 'longhaul' },
+      { code: 'NBO', name: 'Nairobi Jomo Kenyatta (NBO)', region: 'longhaul' },
+      { code: 'FIH', name: 'Kinshasa N\'djili (FIH)', region: 'longhaul' },
+      { code: 'DXB', name: 'Dubai International (DXB)', region: 'longhaul' },
+      { code: 'DOH', name: 'Doha Hamad (DOH)', region: 'longhaul' },
+      { code: 'CAI', name: 'Cairo International (CAI)', region: 'longhaul' },
+      { code: 'DEL', name: 'New Delhi Indira Gandhi (DEL)', region: 'longhaul' },
+      { code: 'BLR', name: 'Bengaluru Kempegowda (BLR)', region: 'longhaul' },
+      { code: 'MAA', name: 'Chennai International (MAA)', region: 'longhaul' },
+      { code: 'CCU', name: 'Kolkata Netaji Subhash (CCU)', region: 'longhaul' },
+      { code: 'GOI', name: 'Goa Dabolim/Mopa (GOI)', region: 'longhaul' },
+      { code: 'SIN', name: 'Singapore Changi (SIN)', region: 'longhaul' },
+      { code: 'BKK', name: 'Bangkok Suvarnabhumi (BKK)', region: 'longhaul' },
+      { code: 'HND', name: 'Tokyo Haneda (HND)', region: 'longhaul' },
+      { code: 'HKG', name: 'Hong Kong International (HKG)', region: 'longhaul' },
+      { code: 'SYD', name: 'Sydney Kingsford Smith (SYD)', region: 'longhaul' },
+      { code: 'MEL', name: 'Melbourne Airport (MEL)', region: 'longhaul' }
+    ];
+
+    const AIRCRAFT_CLASSES = {
+      'Airbus A380-800': ['Royal VIP Suites', 'Royal Business', 'Premium Economy', 'Economy Class'],
+      'Boeing 777-300ER': ['Royal Suites', 'Royal Business', 'Premium Economy', 'Economy Class'],
+      'Airbus A350-900': ['Royal First', 'Royal Business', 'Premium Economy', 'Economy Class'],
+      'Boeing 787-9 Dreamliner': ['Royal First', 'Royal Business', 'Premium Economy', 'Economy Class'],
+      'Airbus A320-200': ['Royal Business', 'Economy Class'],
+      'Boeing 737-800': ['Royal Business', 'Economy Class']
+    };
+
+    const originSelect = document.getElementById('origin');
+    const destSelect = document.getElementById('destination');
+    const classSelect = document.getElementById('class');
+
+    function populateOrigins() {
+      originSelect.innerHTML = '';
+      ALL_AIRPORTS.forEach(ap => {
+        const opt = document.createElement('option');
+        opt.value = ap.code;
+        opt.textContent = ap.name;
+        originSelect.appendChild(opt);
+      });
+    }
+
+    function updateDestinationOptions(forcedDest = null) {
+      const selectedOrigin = originSelect.value;
+      const currentDest = forcedDest || destSelect.value;
+      destSelect.innerHTML = '';
+
+      let allowedDestinations = ALL_AIRPORTS;
+
+      if (!HUBS.includes(selectedOrigin)) {
+        allowedDestinations = ALL_AIRPORTS.filter(ap => HUBS.includes(ap.code));
+      } else {
+        allowedDestinations = ALL_AIRPORTS.filter(ap => ap.code !== selectedOrigin);
+      }
+
+      allowedDestinations.forEach(ap => {
+        const opt = document.createElement('option');
+        opt.value = ap.code;
+        opt.textContent = ap.name;
+        destSelect.appendChild(opt);
+      });
+
+      if (currentDest && allowedDestinations.some(ap => ap.code === currentDest)) {
+        destSelect.value = currentDest;
+      } else if (allowedDestinations.length > 0) {
+        destSelect.value = allowedDestinations[0].code;
+      }
+
+      updateAircraftAndClasses();
+    }
+
+    function handleOriginChange() {
+      updateDestinationOptions();
+    }
+
+    function handleDestinationChange() {
+      updateAircraftAndClasses();
+    }
+
+    function calculateAircraft(originCode, destCode) {
+      const isLAXRoute = (originCode === 'LAX' && (destCode === 'BOM' || destCode === 'LIS')) || 
+                         (destCode === 'LAX' && (originCode === 'BOM' || originCode === 'LIS'));
+
+      if (isLAXRoute) return 'Airbus A380-800';
+
+      const origObj = ALL_AIRPORTS.find(a => a.code === originCode);
+      const destObj = ALL_AIRPORTS.find(a => a.code === destCode);
+
+      if ((origObj?.region === 'europe' || origObj?.code === 'LIS') && 
+          (destObj?.region === 'europe' || destObj?.code === 'LIS')) {
+        return 'Airbus A320-200';
+      }
+
+      return 'Boeing 787-9 Dreamliner';
+    }
+
+    function updateAircraftAndClasses() {
+      const orig = originSelect.value;
+      const dest = destSelect.value;
+      if (!orig || !dest) return;
+
+      const assignedAircraft = calculateAircraft(orig, dest);
+
+      document.getElementById('aircraft-display').innerText = assignedAircraft;
+      document.getElementById('aircraft-input').value = assignedAircraft;
+
+      classSelect.innerHTML = '';
+      const availableClasses = AIRCRAFT_CLASSES[assignedAircraft] || AIRCRAFT_CLASSES['Boeing 787-9 Dreamliner'];
+      
+      availableClasses.forEach(cls => {
+        const opt = document.createElement('option');
+        opt.value = cls;
+        opt.textContent = cls;
+        classSelect.appendChild(opt);
+      });
+    }
+
+    function generatePassengerFields() {
+      const count = parseInt(document.getElementById('passengers').value);
+      const container = document.getElementById('passenger-fields-container');
+      container.innerHTML = '';
+
+      for (let i = 1; i <= count; i++) {
+        container.innerHTML += `
+          <div class="passenger-block">
+            <h4>Passenger ${i}</h4>
+            <div class="form-grid" style="margin-bottom:0;">
+              <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="passenger_${i}_name" placeholder="e.g. John Doe" required>
+              </div>
+              <div class="input-group">
+                <label>Age</label>
+                <input type="number" name="passenger_${i}_age" min="1" max="100" placeholder="e.g. 30" required>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('date');
+      if (dateInput) {
+        dateInput.min = new Date().toISOString().split('T')[0];
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlOrigin = urlParams.get('origin');
+      const urlDest = urlParams.get('destination');
+
+      populateOrigins();
+
+      if (urlOrigin && ALL_AIRPORTS.some(ap => ap.code === urlOrigin)) {
+        originSelect.value = urlOrigin;
+      } else {
+        originSelect.value = 'LIS';
+      }
+
+      updateDestinationOptions(urlDest);
+      generatePassengerFields();
+    });
+  </script>
+</body>
+</html>

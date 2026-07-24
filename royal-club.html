@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Club VIP | Royal Portuguese Airlines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root { 
+      --primary-green: #0B5D32; 
+      --deep-green: #053B1F; 
+      --accent-red: #C8102E; 
+      --gold: #D4AF37; 
+      --gold-hover: #F3C649;
+      --bg-dark: #0A120D; 
+      --text-light: #F4F6F5; 
+      --text-muted: #A3B8AD; 
+      --white: #FFFFFF; 
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* Header Navigation */
+    header { background: rgba(5, 59, 31, 0.95); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+    .nav-container { max-width: 1300px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-badge { width: 48px; height: 48px; background: radial-gradient(circle, var(--accent-red) 40%, var(--primary-green) 100%); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .logo-text-rp { font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.3rem; color: var(--gold); }
+    .brand-title { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; color: var(--white); text-transform: uppercase; }
+    .brand-tagline { font-size: 0.72rem; color: var(--gold); font-style: italic; }
+    
+    .nav-links { display: flex; gap: 1rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text-light); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 1rem; border-radius: 6px; }
+    .btn-book-now { background: linear-gradient(135deg, var(--gold) 0%, #B89028 100%) !important; color: var(--bg-dark) !important; font-weight: 700 !important; }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
+
+    /* Hero Banner */
+    .club-hero { text-align: center; padding: 3.5rem 1.5rem; background: radial-gradient(circle, rgba(11, 93, 50, 0.4) 0%, rgba(5, 59, 31, 0.1) 100%); border: 1px solid var(--gold); border-radius: 20px; margin-bottom: 3.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    .club-badge { display: inline-block; background: var(--accent-red); color: var(--white); font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; padding: 4px 14px; border-radius: 20px; text-transform: uppercase; margin-bottom: 12px; }
+    .club-hero h1 { font-family: 'Cinzel', serif; font-size: 3rem; color: var(--gold); margin-bottom: 0.8rem; }
+    .club-hero p { color: var(--text-muted); font-size: 1.15rem; max-width: 700px; margin: 0 auto 1.5rem; }
+
+    /* Benefits Grid */
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+    .benefit-card { background: rgba(5, 59, 31, 0.4); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 14px; padding: 2rem; transition: transform 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+    .benefit-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .benefit-icon { font-size: 2.5rem; margin-bottom: 1rem; display: inline-block; }
+    .benefit-card h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .benefit-card p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+
+    /* Key Spec Highlight Box */
+    .spec-pill { display: inline-block; background: rgba(212, 175, 55, 0.15); border: 1px solid var(--gold); color: var(--white); font-weight: 700; font-size: 0.85rem; padding: 6px 12px; border-radius: 6px; margin-top: 1rem; }
+
+    footer { background: var(--deep-green); border-top: 1px solid rgba(212, 175, 55, 0.3); padding: 2rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 4rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="logo-badge"><span class="logo-text-rp">RP</span></div>
+        <div style="display:flex; flex-direction:column;">
+          <span class="brand-title">Royal Portuguese</span>
+          <span class="brand-tagline">Serving the World</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="about.html" class="btn-book-now">Book Now</a></li>
+        <li><a href="fleet.html">Fleet</a></li>
+        <li><a href="routes.html">Routes</a></li>
+        <li><a href="royal-club.html" style="color:var(--gold);">Royal Club</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIP Banner -->
+    <section class="club-hero">
+      <span class="club-badge">Exclusive Frequent Flyer Membership</span>
+      <h1>The Royal Club</h1>
+      <p>Elevate every journey with unmatched privilege, seamless priority travel, and worldwide lounge access across all Royal Portuguese Virtual Airline destinations.</p>
+    </section>
+
+    <!-- Membership Benefits List -->
+    <section>
+      <h2 style="font-family:'Cinzel', serif; text-align:center; color:var(--white); font-size:2.2rem; margin-bottom:2rem;">Member <span style="color:var(--gold);">Privileges</span></h2>
+
+      <div class="benefits-grid">
+        
+        <!-- Benefit 1: Airport Lounges -->
+        <div class="benefit-card">
+          <div class="benefit-icon">🍷</div>
+          <h3>Complimentary Airport Lounges</h3>
+          <p>Enjoy complimentary unlimited access to flagship VIP lounges across all airports served by Royal Portuguese Airlines. Relax with fine cuisine, quiet workspaces, and premium refreshments before departure.</p>
+          <div class="spec-pill">Available Worldwide</div>
+        </div>
+
+        <!-- Benefit 2: Baggage Allowance -->
+        <div class="benefit-card">
+          <div class="benefit-icon">🧳</div>
+          <h3>Extra Baggage Allowance</h3>
+          <p>Travel without limits thanks to your expanded baggage privilege across all cabin classes on both long-haul international and domestic sectors.</p>
+          <div class="spec-pill">Int'l: 3x 32 KG | Domestic: 2x 10 KG</div>
+        </div>
+
+        <!-- Benefit 3: Priority Check-In & Boarding -->
+        <div class="benefit-card">
+          <div class="benefit-icon">⚡</div>
+          <h3>Priority Check-In & Boarding</h3>
+          <p>Bypass regular queues with dedicated Royal Class Check-In desks at airport terminals and enjoy Group 1 Priority Boarding onto your flight.</p>
+          <div class="spec-pill">Fast-Track Airport Experience</div>
+        </div>
+
+        <!-- Benefit 4: Seat Selection -->
+        <div class="benefit-card">
+          <div class="benefit-icon">💺</div>
+          <h3>Free Preferred Seat Selection</h3>
+          <p>Select your favorite seat at no extra charge upon booking, including bulkhead, extra legroom, and front-of-cabin seats across our entire fleet.</p>
+          <div class="spec-pill">Zero Extra Fees</div>
+        </div>
+
+        <!-- Benefit 5: Cabin Upgrades -->
+        <div class="benefit-card">
+          <div class="benefit-icon">👑</div>
+          <h3>Complimentary Upgrade Vouchers</h3>
+          <p>Earn complimentary cabin upgrade certificates automatically every season to experience our Royal First and Business Class suites.</p>
+          <div class="spec-pill">First & Business Upgrades</div>
+        </div>
+
+        <!-- Benefit 6: Dedicated Concierge -->
+        <div class="benefit-card">
+          <div class="benefit-icon">🎧</div>
+          <h3>24/7 VIP Concierge Support</h3>
+          <p>Access our priority member hotline and dedicated online concierge service for immediate flight adjustments, seat changes, and special requests.</p>
+          <div class="spec-pill">Instant Priority Desk</div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Royal Portuguese Airlines. All rights reserved. | GeoFS Virtual Airline</p>
+  </footer>
+
+</body>
+</html>
